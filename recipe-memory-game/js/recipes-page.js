@@ -1,0 +1,3 @@
+setupMenu();
+setupRecipeEvents();
+loadRecipes();

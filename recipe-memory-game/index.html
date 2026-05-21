@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Рецепти страв</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <nav class="navbar">
+        <a href="index.html" class="logo">🍽️ Recipes</a>
+
+        <button class="burger" id="burgerBtn" aria-label="Відкрити меню">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <ul class="menu" id="mainMenu">
+          <li><a href="index.html" class="nav-link active">Рецепти</a></li>
+          <li><a href="game.html" class="nav-link">Гра</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section class="page-section active-section">
+        <div class="hero recipes-hero">
+          <span class="hero-label">Кулінарна сторінка</span>
+          <h1>Рецепти страв</h1>
+        </div>
+
+        <div class="recipes-toolbar">
+          <input id="recipeSearch" class="search-input" type="text" placeholder="Пошук рецепта..." />
+          <select id="categoryFilter" class="category-select">
+            <option value="all">Усі категорії</option>
+          </select>
+        </div>
+
+        <section id="recipesContainer" class="recipes-grid"></section>
+      </section>
+    </main>
+  </div>
+
+  <div id="recipeModal" class="recipe-modal" aria-hidden="true">
+    <div class="recipe-modal-content" role="dialog" aria-modal="true" aria-label="Детальний рецепт">
+      <button id="recipeModalClose" class="modal-close" type="button" aria-label="Закрити модальне вікно">×</button>
+      <div id="recipeModalBody"></div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/menu.js"></script>
+  <script src="js/recipes.js"></script>
+  <script src="js/recipes-page.js"></script>
+</body>
+</html>

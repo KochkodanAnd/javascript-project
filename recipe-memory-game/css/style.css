@@ -1,0 +1,679 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #fff3df, #ffe0c2);
+  color: #3b2a1a;
+}
+
+.page {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 20px 15px 35px;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  margin-bottom: 25px;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  background-color: rgba(255, 250, 244, 0.95);
+  border: 1px solid rgba(139, 62, 22, 0.15);
+  border-radius: 20px;
+  padding: 14px 18px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(8px);
+}
+
+.logo {
+  color: #8b3e16;
+  font-size: 22px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  list-style: none;
+}
+
+.nav-link {
+  display: inline-block;
+  color: #6d4c35;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 10px 16px;
+  border-radius: 14px;
+  transition: 0.3s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  background-color: #d96c23;
+  color: white;
+}
+
+.burger {
+  display: none;
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 12px;
+  background-color: #ffe2bd;
+  cursor: pointer;
+}
+
+.burger span {
+  display: block;
+  width: 22px;
+  height: 3px;
+  margin: 4px auto;
+  background-color: #8b3e16;
+  border-radius: 10px;
+}
+
+.page-section {
+  display: none;
+}
+
+.active-section {
+  display: block;
+}
+
+.hero {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-size: 38px;
+  margin-bottom: 10px;
+  color: #8b3e16;
+}
+
+.hero p {
+  max-width: 720px;
+  margin: 0 auto;
+  font-size: 18px;
+  color: #6d4c35;
+  line-height: 1.5;
+}
+
+.hero-label {
+  display: inline-block;
+  margin-bottom: 10px;
+  background-color: #ffe2bd;
+  color: #8b3e16;
+  font-weight: bold;
+  padding: 7px 13px;
+  border-radius: 999px;
+}
+
+.game-container {
+  background-color: #fffaf4;
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.info-panel {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+}
+
+.info-box {
+  background-color: #ffe2bd;
+  padding: 12px 18px;
+  border-radius: 12px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.label {
+  color: #7a3c12;
+}
+
+.main-btn {
+  border: none;
+  background-color: #d96c23;
+  color: white;
+  padding: 12px 18px;
+  border-radius: 12px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.main-btn:hover {
+  background-color: #b95416;
+  transform: scale(1.04);
+}
+
+.game-board {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.card {
+  height: 130px;
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+.card-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  border-radius: 18px;
+  transition: transform 0.5s;
+  transform-style: preserve-3d;
+}
+
+.card.open .card-inner,
+.card.matched .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 18px;
+  backface-visibility: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card-front {
+  background: linear-gradient(135deg, #ff9f43, #ff6b35);
+  color: white;
+  font-size: 42px;
+  font-weight: bold;
+}
+
+.card-back {
+  background-color: #fff1dc;
+  border: 3px solid #e88b3a;
+  transform: rotateY(180deg);
+  flex-direction: column;
+  gap: 8px;
+}
+
+.emoji {
+  font-size: 42px;
+}
+
+.name {
+  font-size: 18px;
+  font-weight: bold;
+  color: #5d3519;
+}
+
+.card.matched .card-back {
+  background-color: #d8f3dc;
+  border-color: #52b788;
+}
+
+.message {
+  margin-top: 25px;
+  text-align: center;
+  background-color: #d8f3dc;
+  border: 2px solid #52b788;
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.message h2 {
+  color: #2d6a4f;
+  margin-bottom: 10px;
+}
+
+.hidden {
+  display: none;
+}
+
+.recipes-toolbar {
+  display: grid;
+  grid-template-columns: 1fr 240px;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.search-input,
+.category-select {
+  width: 100%;
+  border: 2px solid #f0c79a;
+  border-radius: 14px;
+  background-color: #fffaf4;
+  color: #3b2a1a;
+  font-size: 16px;
+  padding: 13px 15px;
+  outline: none;
+}
+
+.search-input:focus,
+.category-select:focus {
+  border-color: #d96c23;
+}
+
+.recipes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.recipe-card {
+  overflow: hidden;
+  background-color: #fffaf4;
+  border-radius: 22px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+  transition: 0.3s;
+}
+
+.recipe-card:hover {
+  transform: translateY(-5px);
+}
+
+.recipe-image {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  display: block;
+}
+
+.recipe-content {
+  padding: 18px;
+}
+
+.recipe-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.recipe-category,
+.recipe-time {
+  font-size: 13px;
+  font-weight: bold;
+  border-radius: 999px;
+  padding: 7px 10px;
+}
+
+.recipe-category {
+  background-color: #ffe2bd;
+  color: #8b3e16;
+}
+
+.recipe-time {
+  background-color: #d8f3dc;
+  color: #2d6a4f;
+  white-space: nowrap;
+}
+
+.recipe-card h2 {
+  color: #8b3e16;
+  font-size: 23px;
+  margin-bottom: 10px;
+}
+
+.recipe-card p {
+  color: #6d4c35;
+  line-height: 1.45;
+  margin-bottom: 12px;
+}
+
+.recipe-meta {
+  margin-bottom: 14px;
+  font-weight: bold;
+  color: #5d3519;
+}
+
+.recipe-card h3 {
+  font-size: 16px;
+  color: #7a3c12;
+  margin: 12px 0 8px;
+}
+
+.ingredients-list,
+.steps-list {
+  padding-left: 20px;
+  color: #4d3928;
+  line-height: 1.55;
+}
+
+.empty-text {
+  grid-column: 1 / -1;
+  text-align: center;
+  background-color: #fffaf4;
+  border-radius: 18px;
+  padding: 25px;
+  font-weight: bold;
+  color: #8b3e16;
+}
+
+@media (max-width: 900px) {
+  .recipes-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hero h1 {
+    font-size: 32px;
+  }
+}
+
+@media (max-width: 700px) {
+  .burger {
+    display: block;
+  }
+
+  .navbar {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .menu {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .menu.menu-open {
+    display: flex;
+  }
+
+  .nav-link {
+    width: 100%;
+    text-align: center;
+  }
+
+  .game-board {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .card {
+    height: 110px;
+  }
+
+  .recipes-toolbar {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .page {
+    padding: 12px 10px 25px;
+  }
+
+  .hero h1 {
+    font-size: 27px;
+  }
+
+  .hero p {
+    font-size: 16px;
+  }
+
+  .game-container {
+    padding: 16px;
+  }
+
+  .game-board {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .card {
+    height: 105px;
+  }
+
+  .recipes-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .recipe-image {
+    height: 190px;
+  }
+}
+
+/* ====== Кнопка деталей рецепта ====== */
+.recipe-details-btn {
+  width: 100%;
+  border: none;
+  background-color: #d96c23;
+  color: white;
+  padding: 12px 16px;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.recipe-details-btn:hover {
+  background-color: #b95416;
+  transform: translateY(-2px);
+}
+
+/* ====== Модальне вікно рецепта ====== */
+.no-scroll {
+  overflow: hidden;
+}
+
+.recipe-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background-color: rgba(59, 42, 26, 0.72);
+}
+
+.recipe-modal.modal-open {
+  display: flex;
+}
+
+.recipe-modal-content {
+  position: relative;
+  width: min(920px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  background-color: #fffaf4;
+  border-radius: 24px;
+  box-shadow: 0 18px 55px rgba(0, 0, 0, 0.35);
+}
+
+.modal-close {
+  position: sticky;
+  top: 12px;
+  left: 100%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  margin: 12px 12px 0 auto;
+  border: none;
+  border-radius: 50%;
+  background-color: #d96c23;
+  color: white;
+  font-size: 30px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.modal-close:hover {
+  background-color: #b95416;
+}
+
+.modal-recipe-image {
+  width: 100%;
+  height: 330px;
+  object-fit: cover;
+  display: block;
+  margin-top: -54px;
+  border-radius: 24px 24px 0 0;
+}
+
+.modal-recipe-content {
+  padding: 24px;
+}
+
+.modal-recipe-content h2 {
+  margin-bottom: 12px;
+  color: #8b3e16;
+  font-size: 30px;
+}
+
+.modal-recipe-content h3 {
+  margin: 18px 0 10px;
+  color: #7a3c12;
+}
+
+.modal-recipe-content p,
+.modal-recipe-content li {
+  color: #4d3928;
+  line-height: 1.6;
+}
+
+/* ====== Краща адаптивність гри ====== */
+.game-container {
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.game-board {
+  grid-template-columns: repeat(4, minmax(120px, 1fr));
+  align-items: stretch;
+}
+
+.card {
+  min-height: 120px;
+  height: clamp(105px, 15vw, 140px);
+}
+
+.card-front {
+  font-size: clamp(30px, 5vw, 44px);
+}
+
+.emoji {
+  font-size: clamp(28px, 5vw, 42px);
+}
+
+.name {
+  text-align: center;
+  font-size: clamp(14px, 2vw, 18px);
+  padding: 0 6px;
+}
+
+@media (max-width: 760px) {
+  .game-container {
+    padding: 18px;
+    border-radius: 18px;
+  }
+
+  .info-panel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .info-box,
+  .main-btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .main-btn {
+    grid-column: 1 / -1;
+  }
+
+  .game-board {
+    grid-template-columns: repeat(4, minmax(60px, 1fr));
+    gap: 10px;
+  }
+
+  .card {
+    min-height: 84px;
+    height: 22vw;
+  }
+}
+
+@media (max-width: 520px) {
+  .logo {
+    font-size: 18px;
+  }
+
+  .info-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .info-box {
+    font-size: 16px;
+    padding: 10px 12px;
+  }
+
+  .game-board {
+    grid-template-columns: repeat(4, minmax(50px, 1fr));
+    gap: 8px;
+  }
+
+  .card {
+    min-height: 70px;
+    height: 20vw;
+  }
+
+  .card-inner,
+  .card-front,
+  .card-back {
+    border-radius: 12px;
+  }
+
+  .card-back {
+    border-width: 2px;
+    gap: 4px;
+  }
+
+  .modal-recipe-image {
+    height: 220px;
+  }
+
+  .modal-recipe-content {
+    padding: 18px;
+  }
+
+  .modal-recipe-content h2 {
+    font-size: 24px;
+  }
+
+  .recipe-modal {
+    padding: 10px;
+  }
+}
